@@ -1,34 +1,35 @@
 from django.shortcuts import render
 from rest_framework import viewsets, generics, permissions, parsers
+from rest_framework.generics import UpdateAPIView
 from .models import Course, Lesson
 from .serializers import CourseSerializer, LessonSerializer
 
 
 class CourseViewSet(viewsets.ModelViewSet):
-    queryset = Course.objects.all().order_by('id')
-    serializerclass = CourseSerializer
-    permissionclasses = permissions.AllowAny
-    authenticationclasses = []
-    parserclasses = parsers.JSONParser, parsers.FormParser, parsers.MultiPartParser
+    queryset = Course.objects.all()
+    serializer_class = CourseSerializer
 
 
-class LessonListCreateView(generics.ListCreateAPIView):
-    serializerclass = LessonSerializer
-    permissionclasses = permissions.AllowAny
-    authenticationclasses = []
-    parserclasses = parsers.JSONParser, parsers.FormParser, parsers.MultiPartParser
-
-    def getqueryset(self):
-        qs = Lesson.objects.all().orderby('id')
-        courseid = self.request.queryparams.get('course')
-        if courseid:
-            qs = qs.filter(courseid=courseid)
-        return qs
-
-
-class LessonRetrieveUpdateDestroyView(generics.RetrieveUpdateDestroyAPIView):
+class LessonCreateView(generics.CreateAPIView):
     queryset = Lesson.objects.all()
-    serializerclass = LessonSerializer
-    permissionclasses = [permissions.AllowAny]
-    authenticationclasses = []
-    parserclasses = [parsers.JSONParser, parsers.FormParser, parsers.MultiPartParser]
+    serializer_class = LessonSerializer
+
+
+class LessonListApiView(generics.ListAPIView):
+    queryset = Lesson.objects.all()
+    serializer_class = LessonSerializer
+
+
+class LessonRetrieveApiView(generics.RetrieveAPIView):
+    queryset = Lesson.objects.all()
+    serializer_class = LessonSerializer
+
+
+class LessonUpdateApiView(generics.UpdateAPIView):
+    queryset = Lesson.objects.all()
+    serializer_class = LessonSerializer
+
+
+class LessonDestroyApiView(generics.DestroyAPIView):
+    queryset = Lesson.objects.all()
+    serializer_class = LessonSerializer

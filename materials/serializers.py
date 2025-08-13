@@ -5,10 +5,10 @@ from .models import Course, Lesson
 class CourseSerializer(serializers.ModelSerializer):
     class Meta:
         model = Course
-        fields = ['id', 'title', 'preview', 'description']
+        fields = '__all__'
 
 
 class LessonSerializer(serializers.ModelSerializer):
     class Meta:
         model = Lesson
-        fields = ['id', 'course', 'title', 'description', 'preview', 'videourl']
+        fields = '__all__'
